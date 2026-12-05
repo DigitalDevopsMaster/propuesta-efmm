@@ -1,0 +1,48 @@
+---
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/caveat";
+import "../estilos/marca.css";
+import "../estilos/semantico.css";
+import "../estilos/base.css";
+import Cabeza from "../componentes/Cabeza.astro";
+import BandaPropuesta from "../componentes/BandaPropuesta.astro";
+import type { Idioma } from "../i18n/idiomas";
+import type { Tema } from "../i18n/temas";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  l: Idioma;
+  rutas: Record<Idioma, string>;
+  tema?: Tema;
+  portal?: boolean;
+  titulo?: string;
+  descripcion?: string;
+  faq?: boolean;
+  esquema?: boolean;
+  alternos?: boolean;
+}
+const { l, rutas, tema, portal = false, ...resto } = Astro.props;
+const t = useT(l);
+// Propuesta = noindex. En el sitio final: INDEXAR=1 npm run build
+const indexar = process.env.INDEXAR === "1";
+---
+<!doctype html>
+<html lang={l} dir="ltr" data-modo="claro" data-plan="3">
+  <head>
+    <Cabeza l={l} rutas={rutas} indexar={indexar} {...resto} />
+  </head>
+  <body data-tema={tema}>
+    <a class="saltar" href="#contenido">{t("ui.saltar")}</a>
+    {tema && <BandaPropuesta tema={tema} l={l} portal={portal} />}
+    <slot name="cabecera" />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="pie" />
+    <div class="aviso" role="status" aria-live="polite" hidden data-aviso></div>
+    <script>
+      import "../scripts/sitio";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+---
+/* Pie común: contacto, navegación, redes y nota sobre fotos de menores. */
+import Logo from "./Logo.astro";
+import Icono from "./Icono.astro";
+import Dato from "./Dato.astro";
+import { DATOS, ESCUELA } from "../i18n/datos";
+import type { Idioma } from "../i18n/idiomas";
+import { useT, type ClaveUI } from "../i18n/ui";
+
+interface Props { l: Idioma; enlaces: { href: string; clave: ClaveUI }[]; clase?: string }
+const { l, enlaces, clase = "zona-invertida" } = Astro.props;
+const t = useT(l);
+---
+<footer class:list={["pie", clase]}>
+  <div class="contenedor pie__fila">
+    <div class="pie__col pie__marca">
+      <span class="pie__logo"><Logo /></span>
+      <p>{t("hero.eyebrow")} · <span lang="fr">{ESCUELA.nombreFr}</span></p>
+      <p class="pie__aefe"><Dato clave="aefe" l={l} /></p>
+    </div>
+    <div class="pie__col">
+      <h2>{t("nav.contacto")}</h2>
+      <p><Dato clave="direccion" l={l} /></p>
+      <p><Dato clave="telefono1" l={l} enlace /> · <Dato clave="telefono2" l={l} enlace /></p>
+      <p><Dato clave="correo" l={l} enlace /></p>
+    </div>
+    <nav class="pie__col" aria-label={t("nav.principal")}>
+      <h2>{t("nav.menu")}</h2>
+      <ul role="list">{enlaces.map((e) => <li><a href={e.href}>{t(e.clave)}</a></li>)}</ul>
+    </nav>
+    <div class="pie__col">
+      <h2>{t("contacto.redes")}</h2>
+      <ul role="list" class="pie__redes">
+        <li>{DATOS.facebook.valor ? <a href={DATOS.facebook.valor} rel="noopener"><Icono nombre="facebook" />Facebook</a> : <Dato clave="facebook" l={l} />}</li>
+        <li>{DATOS.instagram.valor ? <a href={DATOS.instagram.valor} rel="noopener"><Icono nombre="instagram" />Instagram</a> : <span class="pie__red"><Icono nombre="instagram" /><Dato clave="instagram" l={l} /></span>}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor pie__legal">
+    <p>© <span data-anio>{new Date().getFullYear()}</span> {ESCUELA.nombre}</p>
+    <p>{t("pie.fotos")}</p>
+    <a href="#" data-demo={t("ui.pendiente") + ": " + t("pie.privacidad")}>{t("pie.privacidad")}</a>
+  </div>
+</footer>
+
+<style>
+  .pie { padding-block: 3.5rem 2rem; font-size: .95rem; }
+  .pie__fila { display: flex; flex-wrap: wrap; gap: 2rem 3rem; }
+  .pie__col { flex: 1 1 12rem; display: flex; flex-direction: column; gap: .5rem; color: var(--color-texto-suave); }
+  .pie__marca { flex: 1.6 1 16rem; }
+  .pie__logo { font-size: 1.35rem; margin-bottom: .5rem; }
+  .pie h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-family: var(--fuente-grotesca); color: var(--color-texto); margin-bottom: .3rem; }
+  .pie ul { display: flex; flex-direction: column; gap: .35rem; }
+  .pie a { color: var(--color-texto); }
+  .pie__redes a, .pie__red { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+  .pie__aefe { font-weight: 700; color: var(--color-texto); }
+  .pie__legal { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-borde-suave); font-size: .85rem; color: var(--color-texto-suave); }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { raiz } from "../i18n/temas";
+const rutas = { es: raiz(), fr: raiz(), en: raiz() };
+---
+<Base l="es" rutas={rutas} titulo="Página no encontrada · EFMM" esquema={false} alternos={false}>
+  <section class="seccion">
+    <div class="contenedor" style="display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start">
+      <p class="eyebrow">404</p>
+      <h1 class="titulo-xl">Esta página no existe</h1>
+      <p class="lead"><span lang="fr">Cette page n’existe pas.</span> · <span lang="en">This page doesn’t exist.</span></p>
+      <a class="boton boton--cta" href={raiz()}>Inicio · Accueil · Home</a>
+    </div>
+  </section>
+</Base>

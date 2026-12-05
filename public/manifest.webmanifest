@@ -1,0 +1,12 @@
+{
+  "name": "Escuela Franco-Mexicana de Mérida",
+  "short_name": "EFMM",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

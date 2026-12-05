@@ -1,0 +1,346 @@
+---
+/* ============================================================
+   PROPUESTA COMERCIAL (no forma parte del sitio final)
+   Para la dirección de la Escuela Franco-Mexicana de Mérida.
+   Planes y precios salen de src/i18n/propuesta.ts.
+   ============================================================ */
+import Base from "../layouts/Base.astro";
+import Logo from "../componentes/Logo.astro";
+import Icono from "../componentes/Icono.astro";
+import { TEMAS, LISTA_TEMAS, rutaTema, rutaPortal, raiz } from "../i18n/temas";
+import { IDIOMAS, NOMBRE_IDIOMA } from "../i18n/idiomas";
+import { pendientes } from "../i18n/datos";
+import { PLANES, FUNCIONES, REDES, VIDEOS, EXTRAS_REDES, FIRMA, FECHA, VIGENCIA, mxn, type IdPlan } from "../i18n/propuesta";
+
+const rutas = { es: raiz(), fr: raiz(), en: raiz() };
+const lista = pendientes();
+const ids = Object.keys(PLANES) as IdPlan[];
+
+const FAVOR = [
+  { t: "Programa oficial francés", d: "De preescolar a preparatoria, con Brevet y Baccalauréat, siguiendo los programas del Ministerio de Educación de Francia." },
+  { t: "Respaldo institucional", d: "Convenio con el Gobierno de Yucatán (2021) para revalidar estudios, y visitas del embajador y del cónsul general de Francia." },
+  { t: "Un equipo con historia propia", d: "Maestras y maestros de Borgoña, Bretaña, Île-de-France y Grenoble, con semblanzas listas para presentarlos." },
+  { t: "Contenido que ya existe", d: "Unas 160 páginas en español y francés y cerca de 30 noticias, rescatadas del archivo de Internet." },
+];
+
+const HALLAZGOS = [
+  { t: "El dominio dejó de existir", d: "escuelafrancomid.com se venció y el registro lo borró. Quien busca la escuela, o abre un enlace de Facebook o de Google, encuentra un error. Hoy está libre: cualquiera podría registrarlo." },
+  { t: "El sitio dependía de Wix", d: "Al dejar de pagar el plan se cayó todo: textos, fotos y formulario. No queda un respaldo propio." },
+  { t: "La versión en francés estaba en español", d: "Las páginas /fr/ mostraban el texto en español. Las familias francófonas y Google no veían una versión real en francés." },
+  { t: "Texto de plantilla publicado", d: "La página de Primaria 1 mostraba «I’m a paragraph. Click here to add your own text…», el texto de ejemplo de Wix." },
+  { t: "Erratas y direcciones genéricas", d: "«EFFM» en el pie, «adquerir», «regiononales», «aprendisaze», y páginas con direcciones como /copy-of-profesores." },
+  { t: "Poco visible en Google", d: "Sin descripción para buscadores y con un título cortado: «EFMM | Escuela Franco-Mex»." },
+  { t: "Admisiones solo por teléfono", d: "El proceso estaba bien explicado, pero sin costos, fechas ni forma de agendar la visita en línea." },
+  { t: "Sin inglés", d: "Mérida tiene una comunidad extranjera grande, y muchas de esas familias buscan escuela en inglés." },
+  { t: "Fotos de alumnos", d: "Muchas fotos muestran el rostro de niñas y niños. Proponemos un protocolo de autorización; en estas maquetas no usamos ninguna foto en la que se pueda reconocer a un menor." },
+];
+
+const COMPARA: [string, string, string, string][] = [
+  ["Si se deja de pagar", "Se cae todo el sitio", "Depende del hosting", "Los archivos y el dominio son de la escuela; se pueden mover a cualquier servidor"],
+  ["Tres idiomas", "Disponible, pero el sitio anterior no lo aprovechó: /fr/ estaba en español", "Con plugins (WPML, Polylang)", "Incluido: una dirección por idioma, con hreflang para Google"],
+  ["Velocidad en celular", "Media (mucho JavaScript)", "Media, según plugins", "Muy alta: páginas prearmadas, casi sin JavaScript"],
+  ["Seguridad", "La maneja Wix", "Plugins que actualizar; blanco frecuente de ataques", "Sin base de datos expuesta en la parte pública; panel con doble factor"],
+  ["Agenda, prerregistro, portal y pagos", "Apps de terceros con costo mensual", "Plugins de terceros", "Hechos a la medida sobre la misma base"],
+  ["Datos de alumnos", "En servidores de Wix", "Según el hosting", "Cifrados, en servidores contratados por la escuela"],
+];
+---
+<Base l="es" rutas={rutas} titulo="Propuesta digital · Escuela Franco-Mexicana de Mérida" descripcion="Propuesta para recuperar el sitio de la Escuela Franco-Mexicana de Mérida: sitio trilingüe, admisiones en línea, portal de familias y redes sociales." esquema={false} alternos={false}>
+  <header class="portada zona-invertida">
+    <div class="contenedor portada__fila">
+      <span class="portada__logo"><Logo /></span>
+      <h1>Recuperar el sitio de la escuela y convertirlo en su mejor herramienta de admisiones</h1>
+      <p class="portada__lead">Propuesta para la Escuela Franco-Mexicana de Mérida: sitio en español, francés e inglés, admisiones en línea, portal de familias y manejo de redes sociales con video.</p>
+      <div class="botones">
+        <a class="boton boton--cta" href="#maquetas">Ver las maquetas</a>
+        <a class="boton boton--sec" href="#planes">Comparar planes</a>
+      </div>
+      <ul class="portada__meta" role="list">
+        <li>Preparada por <b>{FIRMA.nombre} · {FIRMA.empresa}</b></li>
+        <li>Fecha: <b>{FECHA}</b></li>
+        <li>Vigencia: <b>{VIGENCIA}</b></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="seccion urgente" aria-labelledby="pasa-t">
+    <div class="contenedor dos">
+      <div>
+        <p class="eyebrow">Qué pasó</p>
+        <h2 id="pasa-t" class="titulo-l">Hoy, quien busca la escuela no la encuentra</h2>
+      </div>
+      <ol class="linea" role="list">
+        <li><b>Hasta junio de 2025</b><p>El sitio funcionaba en Wix, en español y con una versión /fr/.</p></li>
+        <li><b>Julio de 2025</b><p>El archivo de Internet ya solo registra redirecciones: el sitio dejó de mostrarse.</p></li>
+        <li><b>Diciembre de 2026</b><p>El dominio escuelafrancomid.com no existe en el registro de dominios .com. <strong>Está libre: lo puede registrar la escuela, o cualquier otra persona.</strong></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion alterno" aria-labelledby="favor-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Punto de partida</p>
+        <h2 id="favor-t" class="titulo-l">Lo que la escuela ya tiene a favor</h2>
+      </div>
+      <ul class="bloques" role="list">
+        {FAVOR.map((f) => <li><h3>{f.t}</h3><p>{f.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="hall-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Diagnóstico · diciembre de 2026</p>
+        <h2 id="hall-t" class="titulo-l">Lo que encontramos en el sitio anterior</h2>
+        <p class="lead">Revisamos el dominio, el registro y las copias del sitio guardadas en el archivo de Internet entre 2024 y 2025.</p>
+      </div>
+      <ol class="bloques hallazgos" role="list">
+        {HALLAZGOS.map((h, i) => <li><span class="num">{String(i + 1).padStart(2, "0")}</span><h3>{h.t}</h3><p>{h.d}</p></li>)}
+      </ol>
+      <p class="rescate"><Icono nombre="check" /><span><strong>No hay que empezar de cero.</strong> Ya rescatamos los textos de misión, ciclos y admisiones, las semblanzas del equipo, las noticias y las fotos. Las maquetas usan ese contenido, corregido y traducido.</span></p>
+    </div>
+  </section>
+
+  <section class="seccion alterno" id="planes" aria-labelledby="planes-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Alcance y precios</p>
+        <h2 id="planes-t" class="titulo-l">Tres planes para el sitio</h2>
+        <p class="lead">Cada plan incluye todo lo del anterior. En las maquetas se cambia de plan desde la banda superior para ver la diferencia.</p>
+      </div>
+      <div class="tabla" role="region" aria-labelledby="planes-t" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Función</th>{ids.map((p) => <th scope="col">{PLANES[p].nombre}</th>)}</tr></thead>
+          <tbody>
+            {FUNCIONES.map(([f, desde]) => (
+              <tr><th scope="row">{f}</th>{ids.map((p) => +p >= desde ? <td class="si"><Icono nombre="check" /><span class="sr-only">Sí</span></td> : <td class="no">—<span class="sr-only">No</span></td>)}</tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr class="precio"><th scope="row">Implementación</th>{ids.map((p) => <td>{mxn(PLANES[p].implementacion)} <span class="iva">+ IVA</span></td>)}</tr>
+            <tr class="precio"><th scope="row">Mensualidad</th>{ids.map((p) => <td>{mxn(PLANES[p].mensual)} <span class="iva">+ IVA</span>{PLANES[p].notaMensual && <small>{PLANES[p].notaMensual}</small>}</td>)}</tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="nota">Precios en pesos mexicanos, más IVA. El dominio se registra a nombre de la escuela; el primer año de registro está incluido.</p>
+      <ul class="bloques condiciones" role="list">
+        <li><h3>Qué cubre la mensualidad</h3><p>Servidor, certificado HTTPS, respaldos, actualizaciones de seguridad, soporte y cambios menores de contenido.</p></li>
+        <li><h3>Incluido sin costo</h3><p>Panel con doble factor de acceso, sitio de pruebas separado y respaldo diario automático en almacenamiento externo, con prueba de restauración.</p></li>
+        <li><h3>Plazo mínimo de 12 meses</h3><p>Si el servicio se cancela antes, se cubre la diferencia contra el costo completo de implementación.</p></li>
+        <li><h3>Pago anual adelantado</h3><p>Al pagar 12 mensualidades por adelantado, una es sin costo. Secciones nuevas o rediseño se cotizan aparte.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="redes" aria-labelledby="redes-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Servicio complementario</p>
+        <h2 id="redes-t" class="titulo-l">Redes sociales con video hecho con IA</h2>
+        <p class="lead">Facebook e Instagram en español y francés. Los videos usan presentadores e ilustraciones generados con IA: la escuela comunica todas las semanas sin exponer el rostro de sus alumnos.</p>
+      </div>
+      <div class="tabla" role="region" aria-labelledby="redes-t" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Incluye al mes</th>{REDES.map((r) => <th scope="col">{r.nombre}</th>)}</tr></thead>
+          <tbody>
+            <tr><th scope="row">Publicaciones (imagen o carrusel)</th>{REDES.map((r) => <td>{r.publicaciones}</td>)}</tr>
+            <tr><th scope="row">Videos cortos (10 a 20 segundos)</th>{REDES.map((r) => <td>{r.cortos}</td>)}</tr>
+            <tr><th scope="row">Videos largos (aprox. 1 minuto)</th>{REDES.map((r) => <td class={r.largos ? undefined : "no"}>{r.largos ?? "—"}</td>)}</tr>
+            <tr><th scope="row">Respuesta a comentarios</th>{REDES.map((r) => <td>{r.comentarios}</td>)}</tr>
+            <tr><th scope="row">Mensajes privados</th>{REDES.map((r) => <td>{r.mensajes}</td>)}</tr>
+            <tr><th scope="row">Reporte mensual</th>{REDES.map((r) => <td>{r.reporte}</td>)}</tr>
+          </tbody>
+          <tfoot>
+            <tr class="precio"><th scope="row">Mensualidad</th>{REDES.map((r) => <td>{mxn(r.mensual)} <span class="iva">+ IVA</span></td>)}</tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="nota">Contratando sitio y el paquete Activo o Inscripciones: 10% de descuento en redes. No incluye presupuesto de publicidad pagada en Meta. Una ronda de cambios por pieza. La escuela comparte la información de eventos con al menos 3 días de anticipación.</p>
+      <ul class="bloques extras" role="list"><li><h3>Extras</h3><p>{EXTRAS_REDES.join(" · ")}</p></li></ul>
+
+      <h3 class="titulo-m videos-t">Ideas de video para la escuela <span class="etiqueta-plan">Ejemplos en producción</span></h3>
+      <ul class="videos" role="list">
+        {VIDEOS.map((v) => (
+          <li>
+            <div class="videos__marco" aria-hidden="true"><Icono nombre="video" /></div>
+            <p class="videos__formato">{v.formato}</p>
+            <h4>{v.titulo}</h4>
+            <p>{v.idea}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion zona-invertida" id="maquetas" aria-labelledby="maq-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Maquetas</p>
+        <h2 id="maq-t" class="titulo-l">Tres temas para elegir</h2>
+        <p class="lead">Los tres usan los colores del logotipo y el contenido rescatado, en español, francés e inglés. Lo marcado con recuadro punteado es un dato que falta.</p>
+      </div>
+      <ul class="temas" role="list">
+        {LISTA_TEMAS.map((x) => (
+          <li class:list={["tema", `tema--${x}`]}>
+            <div class="tema__vista" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="tema__n">Tema {TEMAS[x].n}</p>
+            <h3>{TEMAS[x].nombre}</h3>
+            <p>{TEMAS[x].resumen}</p>
+            <a class="boton boton--cta" href={rutaTema(x, "es")}>Ver tema {TEMAS[x].nombre}<Icono nombre="flecha" /></a>
+            <p class="tema__mas">En {IDIOMAS.filter((i) => i !== "es").map((i, k) => <>{k > 0 && " · "}<a href={rutaTema(x, i)} hreflang={i} lang={i}>{NOMBRE_IDIOMA[i].largo}</a></>)} · <a href={rutaPortal(x, "es")}>Portal de familias</a></p>
+          </li>
+        ))}
+      </ul>
+      <ol class="revisar" role="list">
+        <li><b>Tema y plan:</b> la banda negra superior cambia de tema y de plan (1, 2 o 3). Al cambiar de plan aparecen o se ocultan la agenda de visitas, el prerregistro y el portal.</li>
+        <li><b>Idioma y modo:</b> ES · FR · EN en la cabecera; sol, luna y círculo para modo claro, oscuro y alto contraste.</li>
+        <li><b>Pendientes:</b> el botón «{lista.length} pendientes» lista lo que falta y lo que hay que confirmar.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" id="tecnologia" aria-labelledby="tec-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Tecnología</p>
+        <h2 id="tec-t" class="titulo-l">Por qué no volver a Wix</h2>
+        <p class="lead">Proponemos <strong>Astro</strong>, la herramienta que hoy ofrece los mejores resultados para sitios con mucho contenido y varios idiomas: las páginas se arman antes de publicarse, así que cargan al instante y Google las lee completas. Las funciones de los planes 2 y 3 se agregan sobre la misma base, con un servidor y una base de datos propios.</p>
+      </div>
+      <div class="tabla" role="region" aria-labelledby="tec-t" tabindex="0">
+        <table class="compara">
+          <thead><tr><th scope="col"></th><th scope="col">Wix</th><th scope="col">WordPress</th><th scope="col">Propuesta (Astro)</th></tr></thead>
+          <tbody>{COMPARA.map(([a, b, c, d]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td><td class="destacada">{d}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion alterno" aria-labelledby="datos-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Datos y accesibilidad</p>
+        <h2 id="datos-t" class="titulo-l">Cuidar a los alumnos también en internet</h2>
+      </div>
+      <ul class="bloques" role="list">
+        <li><h3>Fotos con autorización</h3><p>Registro de autorización de uso de imagen por alumno. Lo que no está autorizado no se publica, y la galería del portal solo la ve su familia.</p></li>
+        <li><h3>Documentos cifrados</h3><p>Actas, CURP y boletas del prerregistro se guardan cifrados y solo los consulta la dirección.</p></li>
+        <li><h3>Aviso de privacidad</h3><p>Conforme a la ley mexicana de protección de datos personales, con consentimiento en cada formulario.</p></li>
+        <li><h3>Accesible para todos</h3><p>WCAG 2.2 AA: navegación con teclado, lectores de pantalla, alto contraste y textos ampliables.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="fases-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Plan de trabajo</p>
+        <h2 id="fases-t" class="titulo-l">Por fases, empezando por el dominio</h2>
+      </div>
+      <ol class="fases" role="list">
+        <li><h3>Rescate</h3><p>Registrar el dominio a nombre de la escuela, publicar el sitio del Plan 1 y redirigir las direcciones del sitio anterior para recuperar lo que Google ya conocía.</p></li>
+        <li><h3>Admisiones</h3><p>Agenda de visitas, prerregistro con documentos y panel de prospectos, listos para la temporada de inscripciones.</p></li>
+        <li><h3>Comunidad</h3><p>Portal de familias: circulares, colegiaturas en línea, galería privada, avisos por WhatsApp y reinscripción.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion zona-banda cierre" aria-labelledby="cierre-t">
+    <div class="contenedor">
+      <h2 id="cierre-t" class="titulo-l">Siguientes pasos</h2>
+      <ol>
+        <li>Registrar el dominio cuanto antes, a nombre de la escuela.</li>
+        <li>Revisar las maquetas y elegir tema y plan.</li>
+        <li>Completar los datos pendientes: colegiaturas, fechas de admisión, dirección y validez oficial.</li>
+        <li>Elegir paquete de redes sociales y acordar el calendario de entrega.</li>
+      </ol>
+      <p class="firma">{FIRMA.nombre} · {FIRMA.empresa}<span>Contacto: {FIRMA.contacto ?? <span class="pendiente">Teléfono y correo por agregar</span>}</span></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .portada { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
+  .portada__fila { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .portada__logo { font-size: 1.8rem; }
+  .portada h1 { font-size: clamp(2.2rem, 5.8vw, 4.2rem); max-width: 20ch; font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; }
+  .portada__lead { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 44rem; color: var(--color-texto-suave); }
+  .portada__meta { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: .95rem; color: var(--color-texto-suave); }
+  .portada__meta b { color: var(--color-texto); }
+
+  .dos { display: flex; flex-wrap: wrap; gap: 2rem clamp(2rem, 6vw, 5rem); }
+  .dos > :first-child { flex: 1 1 18rem; }
+  .dos > :last-child { flex: 1.5 1 24rem; }
+  .linea { display: flex; flex-direction: column; gap: 1.4rem; border-left: 3px solid var(--color-franja-2); padding-left: 1.5rem; }
+  .linea b { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-acento-2); }
+  .linea p { font-size: 1.08rem; }
+
+  .bloques { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .bloques > li { flex: 1 1 17rem; display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem; background: var(--color-superficie); border: var(--borde-ancho) solid var(--color-borde-suave); }
+  .bloques h3 { font-size: 1.12rem; }
+  .bloques p { color: var(--color-texto-suave); font-size: .97rem; }
+  .hallazgos .num { font-weight: 900; font-size: .85rem; color: var(--color-acento-2); letter-spacing: .1em; }
+  .rescate { display: flex; gap: .8rem; align-items: flex-start; margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-franja-3); background: var(--color-fondo-alterno); font-size: 1.05rem; max-width: 56rem; }
+  .rescate .icono { color: var(--color-acento-3); margin-top: .15rem; }
+
+  .tabla { overflow-x: auto; background: var(--color-superficie); border: var(--borde-ancho) solid var(--color-borde-suave); }
+  table { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-borde-suave); }
+  thead th { background: var(--color-texto); color: var(--color-fondo); font-size: .88rem; }
+  tbody th { font-weight: 500; }
+  td.si { color: var(--color-acento-3); }
+  td.si .icono { stroke-width: 2.6; }
+  td.no { color: var(--color-texto-suave); }
+  tr.precio th, tr.precio td { font-weight: 800; font-size: 1.25rem; border-bottom: 0; }
+  tr.precio th { font-size: .95rem; }
+  tr.precio .iva { font-size: .8rem; font-weight: 700; color: var(--color-texto-suave); white-space: nowrap; }
+  tr.precio small { display: block; font-size: .78rem; font-weight: 600; color: var(--color-texto-suave); }
+  tfoot { border-top: 2px solid var(--color-texto); }
+  .compara td.destacada { font-weight: 600; background: var(--color-superficie-alta); }
+  .nota { margin-top: .9rem; font-size: .92rem; color: var(--color-texto-suave); max-width: 60rem; }
+  .condiciones, .extras { margin-top: 1.5rem; }
+
+  .videos-t { margin: 3rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .videos { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .videos li { flex: 1 1 15rem; display: flex; flex-direction: column; gap: .5rem; }
+  .videos__marco { display: grid; place-items: center; aspect-ratio: 9 / 12; max-height: 15rem; border: 2px dashed var(--color-borde); background: var(--color-fondo-alterno); color: var(--color-texto-suave); }
+  .videos__marco .icono { width: 2.75rem; height: 2.75rem; }
+  .videos__formato { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-acento); }
+  .videos h4 { font-size: 1.15rem; }
+  .videos p:last-child { color: var(--color-texto-suave); font-size: .95rem; }
+
+  .temas { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .tema { flex: 1 1 19rem; display: flex; flex-direction: column; gap: .8rem; padding: 1.5rem; background: var(--color-superficie); border: var(--borde-ancho) solid var(--color-borde-suave); }
+  .tema__vista { display: flex; flex-direction: column; gap: 6px; height: 9rem; padding: 12px; margin-bottom: .4rem; }
+  .tema__vista span { flex: 1; }
+  .tema--republique .tema__vista { background: var(--marca-papel); }
+  .tema--republique .tema__vista span:nth-child(1) { flex: 2; background: linear-gradient(90deg, var(--marca-tinta) 46%, transparent 46% 54%, var(--marca-verde) 54% 88%, transparent 88% 90%, var(--marca-azul) 90% 92%, transparent 92% 94%, var(--marca-rojo) 94% 96%, transparent 96%); }
+  .tema--republique .tema__vista span:nth-child(2) { background: var(--marca-tinta); max-height: 14px; }
+  .tema--republique .tema__vista span:nth-child(3) { background: repeating-linear-gradient(90deg, var(--marca-azul) 0 23%, transparent 23% 25.5%, var(--marca-rojo) 25.5% 48.5%, transparent 48.5% 51%); }
+  .tema--cahier .tema__vista { background-color: var(--marca-marfil); background-image: repeating-linear-gradient(180deg, transparent 0 9px, color-mix(in srgb, var(--marca-azul) 22%, transparent) 9px 10px), linear-gradient(90deg, transparent 18px, var(--marca-rojo) 18px 20px, transparent 20px); }
+  .tema--cahier .tema__vista span:nth-child(1) { flex: 2; margin-left: 28px; background: linear-gradient(90deg, var(--marca-azul) 45%, transparent 45% 58%, var(--marca-papel) 58% 92%, transparent 92%); }
+  .tema--cahier .tema__vista span:nth-child(2) { margin-left: 28px; max-width: 30%; background: var(--marca-rojo); border-radius: 6px; }
+  .tema--cahier .tema__vista span:nth-child(3) { margin-left: 28px; background: repeating-linear-gradient(90deg, var(--marca-papel) 0 30%, transparent 30% 34%); }
+  .tema--merida .tema__vista { background: var(--marca-marfil); }
+  .tema--merida .tema__vista span:nth-child(1) { flex: 3; background: linear-gradient(0deg, var(--marca-tinta), color-mix(in srgb, var(--marca-verde) 70%, var(--marca-tinta))); }
+  .tema--merida .tema__vista span:nth-child(2) { background: repeating-linear-gradient(90deg, var(--marca-tinta) 0 1px, transparent 1px 25%); max-height: 18px; }
+  .tema--merida .tema__vista span:nth-child(3) { background: linear-gradient(90deg, var(--marca-verde) 30%, transparent 30%); }
+  .tema__n { font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--color-acento); }
+  .tema h3 { font-size: 1.75rem; }
+  .tema > p:not([class]) { color: var(--color-texto-suave); flex: 1; }
+  .tema .boton { align-self: flex-start; }
+  .tema__mas { font-size: .9rem; color: var(--color-texto-suave); }
+  .revisar { display: flex; flex-direction: column; gap: .8rem; margin-top: 2.5rem; padding-left: 1.3rem; max-width: 56rem; list-style: decimal; }
+
+  .fases { counter-reset: f; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .fases li { counter-increment: f; flex: 1 1 16rem; display: flex; flex-direction: column; gap: .45rem; padding: 1.4rem; background: var(--color-superficie); border: var(--borde-ancho) solid var(--color-borde-suave); border-top: 4px solid var(--color-franja-1); }
+  .fases li:nth-child(2) { border-top-color: var(--color-franja-2); }
+  .fases li:nth-child(3) { border-top-color: var(--color-franja-3); }
+  .fases li::before { content: "Fase " counter(f); font-weight: 900; font-size: .85rem; color: var(--color-texto-suave); }
+  .fases p { color: var(--color-texto-suave); }
+
+  .cierre .contenedor { display: flex; flex-direction: column; gap: 1.25rem; }
+  .cierre ol { display: flex; flex-direction: column; gap: .6rem; padding-left: 1.3rem; max-width: 60ch; font-size: 1.08rem; }
+  .firma { margin-top: 1rem; font-size: 1.3rem; font-weight: 800; }
+  .firma > span { display: block; font-weight: 400; font-size: .95rem; margin-top: .3rem; }
+</style>

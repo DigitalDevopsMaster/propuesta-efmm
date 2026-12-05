@@ -1,0 +1,30 @@
+/* ============================================================
+   MARCA · Escuela Franco-Mexicana de Mérida
+   ÚNICO archivo con valores hexadecimales del proyecto.
+   Negro y franjas (azul, rojo, verde) medidos sobre el logotipo
+   del sitio anterior. El marfil es complementario (propuesta).
+   PENDIENTE: confirmar contra el manual o el logotipo en vector.
+   Si cambian, los 3 temas y los 3 modos se recalculan solos.
+   ============================================================ */
+:root {
+  --marca-tinta:  #0B0B0C;
+  --marca-papel:  #FFFFFF;
+  --marca-azul:   #14137A;
+  --marca-rojo:   #D01519;
+  --marca-verde:  #0F714B;
+  --marca-marfil: #F7F2E8;
+
+  --fuente-grotesca: "Archivo Variable", "Archivo Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --fuente-mano: "Caveat Variable", "Segoe Print", "Bradley Hand", cursive;
+}
+
+/* Respaldo con métricas cercanas a Archivo: evita saltos de diseño al cargar. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+  ascent-override: 88%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,27 @@
+---
+/* Muestra un dato de la escuela o, si falta, su marcador pendiente.
+   Los datos «por confirmar» (tomados del sitio anterior) se subrayan
+   con puntos para que la escuela los revise. */
+import { DATOS, type ClaveDato, enlaceTel } from "../i18n/datos";
+import type { Idioma } from "../i18n/idiomas";
+import { useT } from "../i18n/ui";
+
+interface Props { clave: ClaveDato; l: Idioma; enlace?: boolean }
+const { clave, l, enlace = false } = Astro.props;
+const d = DATOS[clave];
+const t = useT(l);
+const v = d.valor;
+const href =
+  !enlace || !v ? null :
+  clave === "correo" ? `mailto:${v}` :
+  clave.startsWith("telefono") ? enlaceTel(v) :
+  clave === "whatsapp" ? `https://wa.me/${v.replace(/\D/g, "")}` :
+  v.startsWith("http") ? v : null;
+const clase = d.porConfirmar ? "por-confirmar" : undefined;
+const titulo = d.porConfirmar ? "Por confirmar con la escuela" : undefined;
+---
+{v == null
+  ? <span class="pendiente" title={t("ui.pendiente")}>{d.marcador[l]}</span>
+  : href
+    ? <a href={href} class={clase} title={titulo}>{v.replace(/^https?:\/\/(www\.)?/, "")}</a>
+    : <span class={clase} title={titulo}>{v}</span>}

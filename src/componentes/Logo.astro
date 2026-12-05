@@ -1,0 +1,23 @@
+---
+/* Logotipo EFMM reconstruido con texto a partir del PNG del sitio
+   anterior (pendiente: versión vectorial oficial). Hereda color,
+   así funciona en los 3 modos: siglas, franjas azul-rojo-verde y
+   nombre completo opcional. */
+interface Props { completo?: boolean; class?: string }
+const { completo = true, class: clase = "", ...resto } = Astro.props;
+---
+<span class:list={["logo", clase]} aria-hidden="true" {...resto}>
+  <span class="logo__fila"><b>EFMM</b><span class="logo__franjas"><i></i><i></i><i></i></span></span>
+  {completo && <small>Escuela Franco-Mexicana de Mérida</small>}
+</span>
+
+<style>
+  .logo { display: inline-flex; flex-direction: column; gap: .2em; color: var(--color-texto); line-height: 1; font-family: var(--fuente-grotesca); }
+  .logo__fila { display: inline-flex; align-items: stretch; gap: .1em; }
+  .logo b { font-size: 1.9em; font-weight: 900; letter-spacing: -0.04em; line-height: .78; }
+  .logo__franjas { display: inline-flex; gap: .07em; padding-block: .02em; }
+  .logo__franjas i { width: .085em; background: var(--color-franja-1); }
+  .logo__franjas i:nth-child(2) { background: var(--color-franja-2); }
+  .logo__franjas i:nth-child(3) { background: var(--color-franja-3); }
+  .logo small { font-size: .37em; font-weight: 600; letter-spacing: .045em; text-transform: uppercase; white-space: nowrap; }
+</style>

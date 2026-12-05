@@ -1,0 +1,72 @@
+---
+/* <head> con SEO completo: título y descripción por idioma, canonical,
+   hreflang (con x-default), Open Graph, JSON-LD y script anti-parpadeo
+   que fija modo y plan antes de pintar. */
+import { IDIOMAS, IDIOMA_BASE, NOMBRE_IDIOMA, type Idioma } from "../i18n/idiomas";
+import { useT } from "../i18n/ui";
+import { jsonLd } from "../i18n/jsonld";
+import { raiz } from "../i18n/temas";
+
+interface Props {
+  l: Idioma;
+  rutas: Record<Idioma, string>;
+  titulo?: string;
+  descripcion?: string;
+  indexar?: boolean;
+  faq?: boolean;
+  esquema?: boolean;
+  alternos?: boolean;
+}
+const { l, rutas, titulo, descripcion, indexar = false, faq = false, esquema = true, alternos = true } = Astro.props;
+const t = useT(l);
+const sitio = new URL(raiz(), Astro.site).href;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const url = abs(rutas[l]);
+const tit = titulo ?? t("seo.titulo");
+const desc = descripcion ?? t("seo.descripcion");
+const og = abs(raiz(`og/${l}.jpg`));
+const datos = esquema ? JSON.stringify(jsonLd({ l, url, sitio, faq })).replace(/</g, "\\u003c") : null;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{tit}</title>
+<meta name="description" content={desc} />
+<meta name="robots" content={indexar ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+<link rel="canonical" href={url} />
+{alternos && IDIOMAS.map((x) => <link rel="alternate" hreflang={x} href={abs(rutas[x])} />)}
+{alternos && <link rel="alternate" hreflang="x-default" href={abs(rutas[IDIOMA_BASE])} />}
+
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href={raiz("favicon.svg")} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={raiz("apple-touch-icon.png")} />
+<link rel="manifest" href={raiz("manifest.webmanifest")} />
+<link rel="sitemap" href={raiz("sitemap-index.xml")} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Escuela Franco-Mexicana de Mérida" />
+<meta property="og:title" content={tit} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={url} />
+<meta property="og:locale" content={NOMBRE_IDIOMA[l].og} />
+{alternos && IDIOMAS.filter((x) => x !== l).map((x) => <meta property="og:locale:alternate" content={NOMBRE_IDIOMA[x].og} />)}
+<meta property="og:image" content={og} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+
+{datos && <script type="application/ld+json" set:html={datos} />}
+
+<!-- Antes de pintar: modo (?modo= > guardado > sistema) y plan de la propuesta (?plan= > guardado > 3). -->
+<script is:inline>
+  (function () {
+    var r = document.documentElement, m, p;
+    r.classList.add("js");
+    var q = /[?&]modo=(claro|oscuro|contraste)/.exec(location.search);
+    var qp = /[?&]plan=([123])/.exec(location.search);
+    try { m = q ? q[1] : localStorage.getItem("efmm.modo"); p = qp ? qp[1] : localStorage.getItem("efmm.plan"); } catch (e) {}
+    if (!m) m = matchMedia("(prefers-contrast: more)").matches ? "contraste"
+      : matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+    r.dataset.modo = m;
+    r.dataset.plan = p || "3";
+  })();
+</script>

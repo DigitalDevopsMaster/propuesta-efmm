@@ -1,0 +1,18 @@
+---
+/* Preguntas frecuentes con <details> (funciona sin JS). Las respuestas
+   con dato pendiente muestran el recuadro; el JSON-LD las omite. */
+import Dato from "./Dato.astro";
+import { FAQ } from "../i18n/contenido";
+import { tr, type Idioma } from "../i18n/idiomas";
+
+interface Props { l: Idioma }
+const { l } = Astro.props;
+---
+<div class="faq">
+  {FAQ.map((f, i) => (
+    <details open={i === 0}>
+      <summary>{tr(f.p, l)}</summary>
+      <p>{tr(f.r, l)} {f.dato && <Dato clave={f.dato} l={l} />}</p>
+    </details>
+  ))}
+</div>

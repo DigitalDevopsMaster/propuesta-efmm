@@ -1,0 +1,53 @@
+---
+/* Banda superior de la PROPUESTA: cambia de tema y de plan, y lista
+   los pendientes. No forma parte del sitio final. Siempre en español
+   porque es para quien revisa la propuesta. */
+import { TEMAS, LISTA_TEMAS, rutaTema, rutaPortal, raiz, type Tema } from "../i18n/temas";
+import { pendientes } from "../i18n/datos";
+import { PLANES, type IdPlan } from "../i18n/propuesta";
+import type { Idioma } from "../i18n/idiomas";
+
+interface Props { tema: Tema; l: Idioma; portal?: boolean }
+const { tema, l, portal = false } = Astro.props;
+const lista = pendientes();
+const faltan = lista.filter((p) => p.tipo === "Falta");
+const confirmar = lista.filter((p) => p.tipo === "Confirmar");
+const ruta = (x: Tema) => (portal ? rutaPortal(x, l) : rutaTema(x, l));
+---
+<aside class="banda-propuesta" aria-label="Controles de la propuesta" lang="es" data-no-imprimir>
+  <ul class="banda-propuesta__grupo" role="list">
+    <span>Tema</span>
+    {LISTA_TEMAS.map((x) => (
+      <li><a href={ruta(x)} aria-current={x === tema ? "page" : undefined}>{TEMAS[x].n} · {TEMAS[x].nombre}</a></li>
+    ))}
+  </ul>
+  <div class="banda-propuesta__grupo" role="group" aria-label="Plan">
+    <span>Plan</span>
+    {(Object.keys(PLANES) as IdPlan[]).map((p) => (
+      <button type="button" data-plan-btn={p} aria-pressed="false" title={PLANES[p].resumen}>{p} · {PLANES[p].corto}</button>
+    ))}
+  </div>
+  <div class="banda-propuesta__fin">
+    <a href={raiz()}>Ver la propuesta</a>
+    <button type="button" class="banda-propuesta__pend" data-abrir-dialogo="pendientes" aria-haspopup="dialog">{lista.length} pendientes</button>
+  </div>
+  <p class="banda-propuesta__plan" data-plan-resumen aria-live="polite"></p>
+</aside>
+
+<dialog class="dialogo" id="pendientes" aria-labelledby="pendientes-titulo" lang="es">
+  <div class="dialogo__cabeza">
+    <h2 id="pendientes-titulo">Datos pendientes ({lista.length})</h2>
+    <form method="dialog"><button class="dialogo__cerrar" aria-label="Cerrar">✕</button></form>
+  </div>
+  <div class="dialogo__cuerpo">
+    <p>En la página, lo que <b>falta</b> se ve con recuadro punteado y lo que hay que <b>confirmar</b> (tomado del sitio anterior) va subrayado con puntos. Todo se llena una sola vez en <code>src/i18n/datos.ts</code>.</p>
+    <h3>Faltan ({faltan.length})</h3>
+    <ol>{faltan.map((p) => <li>{p.texto}</li>)}</ol>
+    <h3>Por confirmar ({confirmar.length})</h3>
+    <ol>{confirmar.map((p) => <li>{p.texto}</li>)}</ol>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ resumenes: Object.fromEntries(Object.entries(PLANES).map(([k, v]) => [k, v.nombre + ": " + v.resumen])) }}>
+  window.__PLANES = resumenes;
+</script>

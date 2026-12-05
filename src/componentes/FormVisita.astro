@@ -1,0 +1,81 @@
+---
+/* Solicitud de visita según el plan:
+   - Plan 1: formulario corto que abre WhatsApp con los datos.
+   - Plan 2 y 3: agenda con día y hora (los días se calculan en el
+     navegador a partir de hoy) + prerregistro con documentos. */
+import Icono from "./Icono.astro";
+import { CICLOS } from "../i18n/contenido";
+import { tr, type Idioma } from "../i18n/idiomas";
+import { useT } from "../i18n/ui";
+
+interface Props { l: Idioma; id?: string }
+const { l, id = "visita" } = Astro.props;
+const t = useT(l);
+---
+<div class="form-visita" id={id}>
+  <h3 class="titulo-m">{t("visita.titulo")}</h3>
+
+  <form class="form-visita__form" data-form-visita novalidate>
+    <p class="nota-form" data-plan-max="1">{t("visita.texto1")}</p>
+    <p class="nota-form" data-plan-min="2">{t("visita.texto2")} <span class="etiqueta-plan">Plan 2</span></p>
+
+    <div class="campos">
+      <label class="campo">{t("visita.nombre")}<input name="nombre" autocomplete="name" required /></label>
+      <label class="campo">{t("visita.telefono")}<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+    </div>
+    <div class="campos">
+      <label class="campo">{t("visita.correo")}<input name="correo" type="email" autocomplete="email" /></label>
+      <label class="campo">{t("visita.nivel")}
+        <select name="nivel">{CICLOS.map((c) => <option value={c.id}>{tr(c.n, l)} · {tr(c.nombre, l)}</option>)}</select>
+      </label>
+    </div>
+
+    <fieldset data-plan-min="2">
+      <legend>{t("visita.dia")}</legend>
+      <ul class="opciones" role="list" data-dias></ul>
+    </fieldset>
+    <fieldset data-plan-min="2">
+      <legend>{t("visita.hora")}</legend>
+      <ul class="opciones" role="list" data-horas>
+        {["08:30", "10:00", "11:30", "13:00"].map((h) => <li><button type="button" class="opcion" data-hora={h} aria-pressed="false">{h}</button></li>)}
+      </ul>
+    </fieldset>
+
+    <p class="nota-form">{t("visita.privacidad")}</p>
+    <button class="boton boton--cta" type="submit" data-plan-max="1" data-demo-msg={t("demo.visita1")}><Icono nombre="whatsapp" />{t("cta.enviar")}</button>
+    <button class="boton boton--cta" type="submit" data-plan-min="2" data-demo-msg={t("demo.visita2")} data-requiere-cita={t("demo.elige")}><Icono nombre="calendario" />{t("cta.confirmar")}</button>
+  </form>
+
+  <div class="form-visita__pre" data-plan-min="2">
+    <p class="form-visita__pre-t"><Icono nombre="candado" /><strong>{t("pre.titulo")}</strong> <span class="etiqueta-plan">Plan 2</span></p>
+    <p>{t("pre.texto")}</p>
+    <a class="boton boton--sec" href="#" data-demo={t("demo.pre")}><Icono nombre="subir" />{t("cta.prerregistro")}</a>
+  </div>
+</div>
+
+<script is:inline define:vars={{ l }}>
+  (function () {
+    var caja = document.currentScript.previousElementSibling;
+    var dias = caja.querySelector("[data-dias]");
+    if (!dias) return;
+    var loc = { es: "es-MX", fr: "fr-FR", en: "en-US" }[l];
+    var d = new Date(), n = 0, html = "";
+    while (n < 6) {
+      d.setDate(d.getDate() + 1);
+      var s = d.getDay(); if (s === 0 || s === 6) continue;
+      var lleno = n === 2; // un día lleno, para mostrar el estado
+      html += '<li><button type="button" class="opcion" data-dia="' + d.toISOString().slice(0, 10) + '" aria-pressed="false"' + (lleno ? " disabled" : "") + ">" +
+        d.toLocaleDateString(loc, { weekday: "short" }) + "<small>" + d.toLocaleDateString(loc, { day: "numeric", month: "short" }) + "</small></button></li>";
+      n++;
+    }
+    dias.innerHTML = html;
+  })();
+</script>
+
+<style>
+  .form-visita { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); border: var(--borde-ancho) solid var(--color-borde-suave); box-shadow: 0 20px 50px var(--color-sombra); }
+  .form-visita__form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-visita__form .boton { align-self: flex-start; }
+  .form-visita__pre { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; padding-top: 1.25rem; border-top: 1px dashed var(--color-borde); font-size: .95rem; color: var(--color-texto-suave); }
+  .form-visita__pre-t { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; color: var(--color-texto); }
+</style>

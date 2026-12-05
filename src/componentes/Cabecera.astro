@@ -1,0 +1,120 @@
+---
+/* Cabecera compartida por los 3 temas; cada tema la ajusta con su
+   variante (cabecera--republique, etc.).
+   - Idioma: enlaces reales a la URL de cada idioma (rastreables).
+   - Modo: botones con aria-pressed; sin JS se ocultan.
+   - Menú móvil: botón con aria-expanded; sin JS el menú queda abierto. */
+import Logo from "./Logo.astro";
+import Icono from "./Icono.astro";
+import { IDIOMAS, NOMBRE_IDIOMA, type Idioma } from "../i18n/idiomas";
+import { useT, type ClaveUI } from "../i18n/ui";
+
+interface Props {
+  l: Idioma;
+  rutas: Record<Idioma, string>;
+  enlaces: { href: string; clave: ClaveUI; planMin?: number }[];
+  variante: string;
+  inicio?: string;
+  fija?: boolean;
+  cta?: { href: string; clave: ClaveUI };
+}
+const { l, rutas, enlaces, variante, inicio = "#inicio", fija = true, cta = { href: "#visita", clave: "cta.visita" } } = Astro.props;
+const t = useT(l);
+const modos = [
+  { v: "claro", i: "sol", k: "ui.modo.claro" },
+  { v: "oscuro", i: "luna", k: "ui.modo.oscuro" },
+  { v: "contraste", i: "contraste", k: "ui.modo.contraste" },
+] as const;
+---
+<header class:list={["cabecera", `cabecera--${variante}`, { "cabecera--fija": fija }]} data-cabecera>
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__logo" href={inicio} aria-label={t("nav.inicio")}><Logo /></a>
+
+    <button class="cabecera__menu solo-js" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu>
+      <Icono nombre="menu" class="abrir" /><Icono nombre="cerrar" class="cerrar" />
+      <span class="sr-only">{t("nav.menu")}</span>
+    </button>
+
+    <div class="cabecera__panel" id="menu-principal">
+      <nav class="cabecera__nav" aria-label={t("nav.principal")}>
+        <ul role="list">
+          {enlaces.map((e) => <li data-plan-min={e.planMin}><a href={e.href}>{t(e.clave)}</a></li>)}
+        </ul>
+      </nav>
+      <div class="cabecera__controles">
+        <ul class="segmento" role="list" aria-label={t("ui.idioma")}>
+          {IDIOMAS.map((x) => (
+            <li>
+              <a href={rutas[x]} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}>
+                <span aria-hidden="true">{NOMBRE_IDIOMA[x].corto}</span>
+                <span class="sr-only">{NOMBRE_IDIOMA[x].largo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="segmento solo-js" role="group" aria-label={t("ui.modo")}>
+          {modos.map((m) => (
+            <button type="button" data-modo={m.v} aria-pressed="false" title={t(m.k)}>
+              <Icono nombre={m.i} /><span class="sr-only">{t(m.k)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <a class="boton boton--cta cabecera__cta" href={cta.href}>{t(cta.clave)}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .cabecera { position: relative; z-index: 50; background: var(--color-fondo); }
+  .cabecera--fija { position: sticky; top: 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
+  :global(.cabecera--fija.con-scroll) { border-bottom-color: var(--color-borde-suave); }
+  :root[data-modo="contraste"] .cabecera { border-bottom: var(--borde-ancho) solid var(--color-borde); }
+
+  .cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; }
+  .cabecera__logo { display: inline-flex; padding: .5rem 0; text-decoration: none; font-size: 1.25rem; }
+  .cabecera__panel { display: flex; align-items: center; gap: clamp(.9rem, 1.8vw, 1.6rem); }
+  .cabecera__nav ul { display: flex; gap: clamp(.8rem, 1.6vw, 1.4rem); }
+  .cabecera__nav a {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    color: var(--color-texto); text-decoration: none; font-size: .93rem; font-weight: 600; white-space: nowrap;
+    background: linear-gradient(var(--color-franja-2), var(--color-franja-2)) 0 82% / 0 2px no-repeat;
+    transition: background-size .25s;
+  }
+  .cabecera__nav a:hover { background-size: 100% 2px; }
+  .cabecera__controles { display: flex; align-items: center; gap: .5rem; }
+  .cabecera__cta { min-height: 2.75rem; padding: .55rem 1.2rem; font-size: .9rem; }
+
+  .segmento { display: flex; border: var(--borde-ancho) solid var(--color-borde); border-radius: var(--radio); overflow: hidden; }
+  .segmento a, .segmento button {
+    display: grid; place-items: center; min-width: 2.75rem; min-height: 2.5rem; padding: 0 .5rem;
+    background: transparent; border: 0;
+    color: var(--color-texto); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-decoration: none;
+  }
+  .segmento a[aria-current="true"], .segmento button[aria-pressed="true"] { background: var(--color-texto); color: var(--color-fondo); }
+  .segmento .icono { width: 1.05rem; height: 1.05rem; }
+
+  .cabecera__menu { display: none; }
+  .solo-js { display: none !important; }
+  :global(.js) .solo-js { display: flex !important; }
+  :global(.js) .cabecera__menu.solo-js { display: none !important; }
+
+  @media (max-width: 75em) {
+    .cabecera__fila { flex-wrap: wrap; }
+    .cabecera__panel { flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 1.2rem; padding: .5rem 0 1.5rem; }
+    .cabecera__nav ul { flex-direction: column; gap: 0; }
+    .cabecera__nav a { width: 100%; font-size: 1.15rem; border-bottom: 1px solid var(--color-borde-suave); min-height: 3.25rem; }
+    .cabecera__controles { justify-content: space-between; flex-wrap: wrap; }
+    .cabecera__cta { width: 100%; min-height: 3rem; }
+    :global(.js) .cabecera__menu.solo-js {
+      display: grid !important; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radio);
+      background: transparent; border: var(--borde-ancho) solid var(--color-borde); color: var(--color-texto);
+    }
+    .cabecera__menu .cerrar { display: none; }
+    .cabecera__menu[aria-expanded="true"] .cerrar { display: block; }
+    .cabecera__menu[aria-expanded="true"] .abrir { display: none; }
+    :global(.js) .cabecera__panel { display: none; }
+    :global(.js) .cabecera.abierta .cabecera__panel { display: flex; }
+    :global(.js) .cabecera.abierta { max-height: 100dvh; overflow-y: auto; }
+  }
+</style>

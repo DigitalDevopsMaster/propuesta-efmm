@@ -1,0 +1,240 @@
+/* ============================================================
+   CAPA SEMÁNTICA
+   Los componentes solo usan variables --color-*. Todo tono se
+   deriva de la marca con color-mix(). Contraste WCAG 2.2 AA
+   verificado con ?verificar=1 en cualquier página.
+
+   Modos: claro · oscuro · contraste
+   Temas: cada tema ajusta fondo y acentos (abajo), nunca hex.
+   Zonas: .zona-invertida (bloque oscuro) y .zona-banda (azul).
+   ============================================================ */
+:root,
+:root[data-modo="claro"] {
+  color-scheme: light;
+  --color-fondo:           var(--marca-papel);
+  --color-fondo-alterno:   color-mix(in srgb, var(--marca-marfil) 70%, var(--marca-papel));
+  --color-superficie:      var(--marca-papel);
+  --color-superficie-alta: color-mix(in srgb, var(--marca-azul) 6%, var(--marca-papel));
+  --color-borde:           color-mix(in srgb, var(--marca-tinta) 55%, var(--marca-papel));
+  --color-borde-suave:     color-mix(in srgb, var(--marca-tinta) 14%, var(--marca-papel));
+
+  --color-texto:           var(--marca-tinta);
+  --color-texto-suave:     color-mix(in srgb, var(--marca-tinta) 72%, var(--marca-papel));
+  --color-titulo:          var(--marca-tinta);
+  --color-acento:          var(--marca-azul);
+  --color-acento-2:        var(--marca-rojo);
+  --color-acento-3:        var(--marca-verde);
+  --color-enlace:          var(--marca-azul);
+
+  --color-cta-fondo:       var(--marca-rojo);
+  --color-cta-hover:       color-mix(in srgb, var(--marca-rojo) 82%, var(--marca-tinta));
+  --color-cta-texto:       var(--marca-papel);
+  --color-sec-texto:       var(--marca-tinta);
+  --color-sec-borde:       var(--marca-tinta);
+  --color-sec-hover:       color-mix(in srgb, var(--marca-tinta) 6%, transparent);
+  --color-chip:            var(--marca-azul);
+  --color-chip-texto:      var(--marca-papel);
+
+  /* Franjas del logotipo: decorativas (nunca texto) */
+  --color-franja-1:        var(--marca-azul);
+  --color-franja-2:        var(--marca-rojo);
+  --color-franja-3:        var(--marca-verde);
+
+  --color-foco:            var(--marca-azul);
+  --color-pendiente:       var(--marca-rojo);
+  --color-exito:           var(--marca-verde);
+  --color-sombra:          color-mix(in srgb, var(--marca-tinta) 14%, transparent);
+  --color-velo:            color-mix(in srgb, var(--marca-tinta) 65%, transparent);
+
+  /* Renglones del cuaderno (tema Cahier) */
+  --color-renglon:         color-mix(in srgb, var(--marca-azul) 16%, transparent);
+  --color-margen:          color-mix(in srgb, var(--marca-rojo) 45%, transparent);
+
+  --inv-fondo:   var(--marca-tinta);
+  --inv-alterno: color-mix(in srgb, var(--marca-tinta) 90%, var(--marca-azul));
+  --inv-texto:   var(--marca-papel);
+  --inv-suave:   color-mix(in srgb, var(--marca-papel) 76%, var(--marca-tinta));
+  --inv-borde:   color-mix(in srgb, var(--marca-papel) 36%, var(--marca-tinta));
+  --inv-acento:  color-mix(in srgb, var(--marca-rojo) 45%, var(--marca-papel));
+  --banda-fondo: var(--marca-azul);
+  --banda-texto: var(--marca-papel);
+  --banda-suave: color-mix(in srgb, var(--marca-papel) 82%, var(--marca-azul));
+  --banda-borde: color-mix(in srgb, var(--marca-papel) 50%, var(--marca-azul));
+  --banda-tarjeta: var(--marca-papel);
+  --banda-tarjeta-texto: var(--marca-tinta);
+
+  --borde-ancho: 1px;
+  --foco-ancho: 3px;
+}
+
+:root[data-modo="oscuro"] {
+  color-scheme: dark;
+  --color-fondo:           color-mix(in srgb, var(--marca-tinta) 90%, var(--marca-azul));
+  --color-fondo-alterno:   color-mix(in srgb, var(--marca-tinta) 82%, var(--marca-azul));
+  --color-superficie:      color-mix(in srgb, var(--marca-tinta) 80%, var(--marca-azul));
+  --color-superficie-alta: color-mix(in srgb, var(--marca-tinta) 70%, var(--marca-azul));
+  --color-borde:           color-mix(in srgb, var(--marca-papel) 50%, var(--marca-tinta));
+  --color-borde-suave:     color-mix(in srgb, var(--marca-papel) 17%, var(--marca-tinta));
+
+  --color-texto:           var(--marca-papel);
+  --color-texto-suave:     color-mix(in srgb, var(--marca-papel) 76%, var(--marca-tinta));
+  --color-titulo:          var(--marca-papel);
+  --color-acento:          color-mix(in srgb, var(--marca-azul) 35%, var(--marca-papel));
+  --color-acento-2:        color-mix(in srgb, var(--marca-rojo) 45%, var(--marca-papel));
+  --color-acento-3:        color-mix(in srgb, var(--marca-verde) 45%, var(--marca-papel));
+  --color-enlace:          var(--color-acento);
+
+  --color-cta-fondo:       var(--marca-rojo);
+  --color-cta-hover:       color-mix(in srgb, var(--marca-rojo) 85%, var(--marca-papel));
+  --color-cta-texto:       var(--marca-papel);
+  --color-sec-texto:       var(--marca-papel);
+  --color-sec-borde:       var(--marca-papel);
+  --color-sec-hover:       color-mix(in srgb, var(--marca-papel) 8%, transparent);
+  --color-chip:            color-mix(in srgb, var(--marca-azul) 55%, var(--marca-papel));
+  --color-chip-texto:      var(--marca-tinta);
+
+  --color-franja-1:        color-mix(in srgb, var(--marca-azul) 45%, var(--marca-papel));
+  --color-franja-2:        var(--marca-rojo);
+  --color-franja-3:        color-mix(in srgb, var(--marca-verde) 75%, var(--marca-papel));
+
+  --color-foco:            color-mix(in srgb, var(--marca-rojo) 45%, var(--marca-papel));
+  --color-pendiente:       color-mix(in srgb, var(--marca-rojo) 45%, var(--marca-papel));
+  --color-exito:           var(--color-acento-3);
+  --color-sombra:          color-mix(in srgb, var(--marca-tinta) 60%, transparent);
+  --color-velo:            color-mix(in srgb, var(--marca-tinta) 75%, transparent);
+  --color-renglon:         color-mix(in srgb, var(--marca-papel) 9%, transparent);
+  --color-margen:          color-mix(in srgb, var(--marca-rojo) 50%, transparent);
+
+  --inv-fondo:   color-mix(in srgb, var(--marca-tinta) 96%, var(--marca-azul));
+  --inv-alterno: color-mix(in srgb, var(--marca-tinta) 86%, var(--marca-azul));
+  --inv-texto:   var(--marca-papel);
+  --inv-suave:   color-mix(in srgb, var(--marca-papel) 76%, var(--marca-tinta));
+  --inv-borde:   color-mix(in srgb, var(--marca-papel) 36%, var(--marca-tinta));
+  --inv-acento:  color-mix(in srgb, var(--marca-rojo) 45%, var(--marca-papel));
+  --banda-fondo: color-mix(in srgb, var(--marca-azul) 80%, var(--marca-tinta));
+  --banda-texto: var(--marca-papel);
+  --banda-suave: color-mix(in srgb, var(--marca-papel) 82%, var(--marca-azul));
+  --banda-borde: color-mix(in srgb, var(--marca-papel) 45%, var(--marca-azul));
+  --banda-tarjeta: color-mix(in srgb, var(--marca-tinta) 80%, var(--marca-azul));
+  --banda-tarjeta-texto: var(--marca-papel);
+}
+
+:root[data-modo="contraste"] {
+  color-scheme: dark;
+  --color-fondo: var(--marca-tinta);       --color-fondo-alterno: var(--marca-tinta);
+  --color-superficie: var(--marca-tinta);  --color-superficie-alta: var(--marca-tinta);
+  --color-borde: var(--marca-papel);       --color-borde-suave: var(--marca-papel);
+  --color-texto: var(--marca-papel);       --color-texto-suave: var(--marca-papel);
+  --color-titulo: var(--marca-papel);      --color-acento: var(--marca-papel);
+  --color-acento-2: var(--marca-papel);    --color-acento-3: var(--marca-papel);
+  --color-enlace: var(--marca-papel);
+  --color-cta-fondo: var(--marca-papel);   --color-cta-hover: var(--marca-papel);
+  --color-cta-texto: var(--marca-tinta);
+  --color-sec-texto: var(--marca-papel);   --color-sec-borde: var(--marca-papel);
+  --color-sec-hover: transparent;
+  --color-chip: var(--marca-tinta);        --color-chip-texto: var(--marca-papel);
+  --color-franja-1: var(--marca-papel);    --color-franja-2: var(--marca-papel);  --color-franja-3: var(--marca-papel);
+  --color-foco: var(--marca-papel);        --color-pendiente: var(--marca-papel);
+  --color-exito: var(--marca-papel);       --color-sombra: transparent;
+  --color-velo: var(--marca-tinta);
+  --color-renglon: transparent;            --color-margen: transparent;
+
+  --inv-fondo: var(--marca-tinta);   --inv-alterno: var(--marca-tinta);
+  --inv-texto: var(--marca-papel);   --inv-suave: var(--marca-papel);
+  --inv-borde: var(--marca-papel);   --inv-acento: var(--marca-papel);
+  --banda-fondo: var(--marca-tinta); --banda-texto: var(--marca-papel);
+  --banda-suave: var(--marca-papel); --banda-borde: var(--marca-papel);
+  --banda-tarjeta: var(--marca-tinta); --banda-tarjeta-texto: var(--marca-papel);
+
+  --borde-ancho: 2px;
+  --foco-ancho: 4px;
+}
+
+/* ---------- Ajustes por tema (solo reasignan variables) ---------- */
+/* Cahier: papel marfil de cuaderno; en oscuro, un pizarrón verde. */
+:root[data-modo="claro"] body[data-tema="cahier"],
+:root:not([data-modo]) body[data-tema="cahier"] {
+  --color-fondo: var(--marca-marfil);
+  --color-fondo-alterno: color-mix(in srgb, var(--marca-marfil) 94%, var(--marca-azul));
+  --color-texto-suave: color-mix(in srgb, var(--marca-tinta) 76%, var(--marca-marfil));
+  --color-titulo: var(--marca-azul);
+}
+:root[data-modo="oscuro"] body[data-tema="cahier"] {
+  --color-fondo:           color-mix(in srgb, var(--marca-verde) 30%, var(--marca-tinta));
+  --color-fondo-alterno:   color-mix(in srgb, var(--marca-verde) 38%, var(--marca-tinta));
+  --color-superficie:      color-mix(in srgb, var(--marca-verde) 22%, var(--marca-tinta));
+  --color-superficie-alta: color-mix(in srgb, var(--marca-verde) 44%, var(--marca-tinta));
+  --color-borde-suave:     color-mix(in srgb, var(--marca-papel) 24%, color-mix(in srgb, var(--marca-verde) 30%, var(--marca-tinta)));
+  --color-texto-suave:     color-mix(in srgb, var(--marca-papel) 82%, var(--marca-verde));
+  --color-acento:          color-mix(in srgb, var(--marca-azul) 25%, var(--marca-papel));
+  --color-renglon:         color-mix(in srgb, var(--marca-papel) 8%, transparent);
+}
+/* Mérida: fondo marfil cálido y acento verde. */
+:root[data-modo="claro"] body[data-tema="merida"],
+:root:not([data-modo]) body[data-tema="merida"] {
+  --color-fondo: var(--marca-marfil);
+  --color-fondo-alterno: var(--marca-papel);
+  --color-texto-suave: color-mix(in srgb, var(--marca-tinta) 76%, var(--marca-marfil));
+  --color-acento: var(--marca-verde);
+  --color-enlace: var(--marca-verde);
+  --color-foco: var(--marca-verde);
+  --banda-fondo: var(--marca-verde);
+  --banda-suave: color-mix(in srgb, var(--marca-papel) 86%, var(--marca-verde));
+  --banda-borde: color-mix(in srgb, var(--marca-papel) 55%, var(--marca-verde));
+}
+:root[data-modo="oscuro"] body[data-tema="merida"] {
+  --color-fondo:           color-mix(in srgb, var(--marca-tinta) 92%, var(--marca-verde));
+  --color-fondo-alterno:   color-mix(in srgb, var(--marca-tinta) 84%, var(--marca-verde));
+  --color-superficie:      color-mix(in srgb, var(--marca-tinta) 82%, var(--marca-verde));
+  --color-superficie-alta: color-mix(in srgb, var(--marca-tinta) 72%, var(--marca-verde));
+  --color-acento:          color-mix(in srgb, var(--marca-verde) 45%, var(--marca-papel));
+  --color-enlace:          var(--color-acento);
+  --banda-fondo:           color-mix(in srgb, var(--marca-verde) 60%, var(--marca-tinta));
+}
+
+/* ---------- Zonas ---------- */
+.zona-invertida {
+  --color-fondo: var(--inv-fondo);
+  --color-fondo-alterno: var(--inv-alterno);
+  --color-superficie: var(--inv-alterno);
+  --color-superficie-alta: var(--inv-alterno);
+  --color-texto: var(--inv-texto);
+  --color-texto-suave: var(--inv-suave);
+  --color-titulo: var(--inv-texto);
+  --color-acento: var(--inv-acento);
+  --color-enlace: var(--inv-texto);
+  --color-borde: var(--inv-borde);
+  --color-borde-suave: var(--inv-borde);
+  --color-sec-texto: var(--inv-texto);
+  --color-sec-borde: var(--inv-texto);
+  --color-sec-hover: color-mix(in srgb, var(--inv-texto) 10%, transparent);
+  --color-foco: var(--inv-acento);
+  --color-pendiente: var(--inv-acento);
+  --color-franja-1: color-mix(in srgb, var(--marca-azul) 40%, var(--marca-papel));
+  --color-franja-3: color-mix(in srgb, var(--marca-verde) 70%, var(--marca-papel));
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+.zona-banda {
+  --color-fondo: var(--banda-fondo);
+  --color-texto: var(--banda-texto);
+  --color-texto-suave: var(--banda-suave);
+  --color-titulo: var(--banda-texto);
+  --color-acento: var(--banda-texto);
+  --color-enlace: var(--banda-texto);
+  --color-borde: var(--banda-borde);
+  --color-borde-suave: var(--banda-borde);
+  --color-sec-texto: var(--banda-texto);
+  --color-sec-borde: var(--banda-texto);
+  --color-sec-hover: color-mix(in srgb, var(--banda-texto) 12%, transparent);
+  --color-foco: var(--banda-texto);
+  --color-pendiente: var(--banda-texto);
+  --color-superficie: var(--banda-tarjeta);
+  --color-franja-1: var(--banda-texto);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+:root[data-modo="contraste"] :is(.zona-invertida, .zona-banda) {
+  border-block: var(--borde-ancho) solid var(--marca-papel);
+  --color-franja-1: var(--marca-papel); --color-franja-2: var(--marca-papel); --color-franja-3: var(--marca-papel);
+}

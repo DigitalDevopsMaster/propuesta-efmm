@@ -1,0 +1,157 @@
+---
+/* ============================================================
+   PORTAL DE FAMILIAS (Plan 3) · maqueta con datos de ejemplo.
+   Toma la piel del tema activo (tipografía, radios, fondo) por
+   medio de body[data-tema]. Sin fotos de alumnos: iniciales.
+   ============================================================ */
+import Base from "../layouts/Base.astro";
+import Logo from "./Logo.astro";
+import Icono from "./Icono.astro";
+import { PORTAL } from "../i18n/contenido";
+import { IDIOMAS, NOMBRE_IDIOMA, tr, type Idioma } from "../i18n/idiomas";
+import { useT } from "../i18n/ui";
+import { rutaTema, type Tema } from "../i18n/temas";
+
+interface Props { l: Idioma; tema: Tema; rutas: Record<Idioma, string> }
+const { l, tema, rutas } = Astro.props;
+const t = useT(l);
+const modos = [
+  { v: "claro", i: "sol", k: "ui.modo.claro" },
+  { v: "oscuro", i: "luna", k: "ui.modo.oscuro" },
+  { v: "contraste", i: "contraste", k: "ui.modo.contraste" },
+] as const;
+const demo = t("pp.demo");
+---
+<Base l={l} rutas={rutas} tema={tema} portal titulo={`${t("pp.titulo")} · EFMM`} esquema={false}>
+  <header slot="cabecera" class="barra">
+    <div class="contenedor barra__fila">
+      <a href={rutaTema(tema, l)} class="barra__logo" aria-label={t("pp.volver")}><Logo completo={false} /><span>{t("pp.titulo")}</span></a>
+      <div class="barra__controles">
+        <ul class="segmento" role="list" aria-label={t("ui.idioma")}>
+          {IDIOMAS.map((x) => <li><a href={rutas[x]} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}>{NOMBRE_IDIOMA[x].corto}</a></li>)}
+        </ul>
+        <div class="segmento" role="group" aria-label={t("ui.modo")}>
+          {modos.map((m) => <button type="button" data-modo={m.v} aria-pressed="false" title={t(m.k)}><Icono nombre={m.i} /><span class="sr-only">{t(m.k)}</span></button>)}
+        </div>
+        <a class="boton boton--sec barra__volver" href={rutaTema(tema, l)}>{t("pp.volver")}</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="contenedor portal">
+    <p class="aviso-plan" data-plan-max="2"><Icono nombre="candado" />{t("pp.soloPlan3")}</p>
+
+    <div data-plan-min="3" class="portal__cuerpo">
+      <p class="portal__ejemplo">{t("pp.ejemplo")}</p>
+      <h1 class="titulo-l">{t("pp.hola")}, {PORTAL.familia}</h1>
+
+      <section aria-labelledby="hijos-t">
+        <h2 id="hijos-t" class="sr-only">{t("pp.hijos")}</h2>
+        <ul class="hijos" role="list">
+          {PORTAL.hijos.map((h) => (
+            <li class="tarjeta">
+              <span class="hijos__avatar" aria-hidden="true">{h.iniciales}</span>
+              <div><b>{h.nombre}</b><span>{tr(h.grado, l)}</span></div>
+              <a href="#" class="hijos__boleta" data-demo={demo}><Icono nombre="documento" />{t("pp.boleta")}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="rejilla">
+        <section class="tarjeta" aria-labelledby="avisos-t">
+          <h2 id="avisos-t"><Icono nombre="campana" />{t("pp.avisos")}</h2>
+          <ul class="avisos" role="list">
+            {PORTAL.avisos.map((a, i) => (
+              <li>
+                <span class="avisos__fecha">{tr(a.fecha, l)}</span>
+                <span class="avisos__t">{tr(a.t, l)} {!a.leido && <span class="nuevo">{t("pp.nuevo")}</span>}</span>
+                {i === 2 && <a href="#" class="boton boton--sec boton--chico" data-demo={demo}><Icono nombre="firma" />{t("pp.firmar")}</a>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="tarjeta pagos" aria-labelledby="pagos-t">
+          <h2 id="pagos-t"><Icono nombre="pago" />{t("pp.pagos")}</h2>
+          <p class="pagos__mes">{t("pp.diciembre")}</p>
+          <p class="pagos__monto"><span class="pendiente">[$ 0,000.00]</span></p>
+          <p class="pagos__vence">{t("pp.vence")}</p>
+          <a href="#" class="boton boton--cta" data-demo={demo}>{t("pp.pagar")}</a>
+          <a href="#" data-demo={demo}>{t("pp.recibos")}</a>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="agenda-t">
+          <h2 id="agenda-t"><Icono nombre="calendario" />{t("pp.agenda")}</h2>
+          <ul class="agenda" role="list">
+            {PORTAL.agenda.map((a) => (
+              <li><span class="agenda__dia"><b>{a.dia}</b>{tr(a.mes, l)}</span><span>{tr(a.t, l)}</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="galeria-t">
+          <h2 id="galeria-t"><Icono nombre="foto" />{t("pp.galeria")}</h2>
+          <p>{t("pp.galeriaTexto")}</p>
+          <p class="galeria__permiso"><Icono nombre="candado" />{t("pp.autorizacion")} · <a href="#" data-demo={demo}>{t("pp.cambiar")}</a></p>
+        </section>
+
+        <section class="tarjeta reins" aria-labelledby="reins-t">
+          <h2 id="reins-t"><Icono nombre="lapiz" />{t("pp.reinscripcion")}</h2>
+          <a href="#" class="boton boton--solido" data-demo={demo}>{t("pp.reinscribir")}</a>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .barra { border-bottom: var(--borde-ancho) solid var(--color-borde-suave); background: var(--color-fondo); }
+  .barra__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; padding-block: .5rem; }
+  .barra__logo { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--color-texto); font-weight: 700; font-size: 1.1rem; }
+  .barra__controles { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .barra__volver { min-height: 2.6rem; padding: .4rem 1rem; font-size: .88rem; }
+  .segmento { display: flex; border: var(--borde-ancho) solid var(--color-borde); border-radius: var(--radio); overflow: hidden; }
+  .segmento a, .segmento button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.5rem; padding: 0 .5rem; background: transparent; border: 0; color: var(--color-texto); font-size: .78rem; font-weight: 700; text-decoration: none; }
+  .segmento a[aria-current="true"], .segmento button[aria-pressed="true"] { background: var(--color-texto); color: var(--color-fondo); }
+  .segmento .icono { width: 1.05rem; height: 1.05rem; }
+
+  .portal { padding-block: clamp(2rem, 5vw, 3.5rem) 5rem; }
+  .portal__cuerpo { display: flex; flex-direction: column; gap: 1.5rem; }
+  .aviso-plan { display: flex; gap: .7rem; align-items: center; padding: 1.25rem; border: 2px dashed var(--color-acento-2); border-radius: var(--radio); font-weight: 600; }
+  .portal__ejemplo { align-self: flex-start; padding: .3rem .8rem; border: 2px dashed var(--color-pendiente); border-radius: var(--radio); font-size: .88rem; font-weight: 600; }
+
+  .tarjeta { display: flex; flex-direction: column; gap: .9rem; padding: 1.4rem; background: var(--color-superficie); border: var(--borde-ancho) solid var(--color-borde-suave); border-radius: var(--radio); }
+  .tarjeta h2 { display: flex; align-items: center; gap: .55rem; font-size: 1.2rem; }
+  .tarjeta h2 .icono { color: var(--color-acento); }
+
+  .hijos { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hijos li { flex: 1 1 18rem; flex-direction: row; align-items: center; }
+  .hijos__avatar { flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-chip); color: var(--color-chip-texto); font-weight: 800; }
+  .hijos li > div { flex: 1; display: flex; flex-direction: column; }
+  .hijos b { font-size: 1.15rem; }
+  .hijos li > div span { color: var(--color-texto-suave); font-size: .92rem; }
+  .hijos__boleta { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-weight: 700; font-size: .9rem; }
+
+  .rejilla { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .rejilla > * { flex: 1 1 20rem; }
+  .avisos { display: flex; flex-direction: column; }
+  .avisos li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: .75rem 0; border-bottom: 1px solid var(--color-borde-suave); }
+  .avisos__fecha { flex: 0 0 4rem; font-size: .82rem; font-weight: 700; color: var(--color-texto-suave); }
+  .avisos__t { flex: 1 1 12rem; }
+  .nuevo { display: inline-block; margin-left: .3rem; padding: 0 .5rem; border-radius: 999px; background: var(--color-cta-fondo); color: var(--color-cta-texto); font-size: .72rem; font-weight: 700; }
+  .boton--chico { min-height: 2.75rem; padding: .35rem .9rem; font-size: .85rem; }
+
+  .pagos { align-items: flex-start; }
+  .pagos__mes { font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-texto-suave); }
+  .pagos__monto { font-size: 1.6rem; font-weight: 800; }
+  .pagos__vence { color: var(--color-acento-2); font-weight: 600; }
+
+  .agenda { display: flex; flex-direction: column; gap: .7rem; }
+  .agenda li { display: flex; align-items: center; gap: 1rem; }
+  .agenda__dia { flex: none; display: flex; flex-direction: column; align-items: center; width: 3.5rem; padding: .35rem; border-radius: var(--radio); background: var(--color-superficie-alta); font-size: .78rem; text-transform: uppercase; }
+  .agenda__dia b { font-size: 1.3rem; line-height: 1.1; }
+
+  .galeria__permiso { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .92rem; font-weight: 600; }
+  .reins { justify-content: space-between; align-items: flex-start; }
+</style>

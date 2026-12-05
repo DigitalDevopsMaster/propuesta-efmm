@@ -1,0 +1,13 @@
+---
+/* Portal de familias (Plan 3) por tema × idioma: /cahier/fr/portal/ */
+import Portal from "../../../../componentes/Portal.astro";
+import { IDIOMAS, type Idioma } from "../../../../i18n/idiomas";
+import { LISTA_TEMAS, rutaPortal, type Tema } from "../../../../i18n/temas";
+
+export function getStaticPaths() {
+  return LISTA_TEMAS.flatMap((tema) => IDIOMAS.map((idioma) => ({ params: { tema, idioma } })));
+}
+const { tema, idioma } = Astro.params as { tema: Tema; idioma: Idioma };
+const rutas = Object.fromEntries(IDIOMAS.map((x) => [x, rutaPortal(tema, x)])) as Record<Idioma, string>;
+---
+<Portal l={idioma} tema={tema} rutas={rutas} />
