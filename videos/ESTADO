@@ -1,0 +1,6 @@
+estado: pendiente
+encargo: videos/BRIEF.md
+proyecto: /home/isaac/projects/propuesta-efmm
+entrega: videos/salida/
+actualizado: 2026-12-04
+# Al tomar el encargo cambia a «estado: en-proceso»; al terminar, a «estado: listo».
