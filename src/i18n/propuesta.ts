@@ -84,11 +84,11 @@ export const REDES: { nombre: string; publicaciones: number; cortos: number; lar
 ];
 
 /** Ideas de video con IA. Los ejemplos se producen en la siguiente etapa. */
-export const VIDEOS: { titulo: string; formato: string; idea: string }[] = [
-  { titulo: "¿Qué es una escuela francesa?", formato: "Video largo · 60 s · ES con subtítulos FR", idea: "Una presentadora con IA explica en un minuto el sistema francés, las equivalencias con el sistema mexicano y los diplomas. Pensado para familias que comparan escuelas." },
-  { titulo: "Le mot du jour", formato: "Serie de cortos · 15 s", idea: "Una palabra en francés por semana, con su pronunciación y una ilustración. Contenido que se comparte y mantiene viva la cuenta." },
-  { titulo: "Dos culturas, un calendario", formato: "Corto · 20 s por fecha", idea: "Chandeleur y Candelaria, Galette y Rosca, Toussaint y Hanal Pixán: animaciones que muestran lo que hace única a la escuela." },
-  { titulo: "Inscripciones abiertas", formato: "Campaña · 3 cortos + 1 largo", idea: "Recorrido animado de los cuatro pasos de admisión, con llamada a agendar visita. Se puede pautar en Meta." },
+export const VIDEOS: { titulo: string; formato: string; idea: string; archivo: string; horizontal?: string }[] = [
+  { titulo: "¿Qué es una escuela francesa?", formato: "Video largo · 53 s · ES con subtítulos FR", idea: "Una presentadora con IA explica en un minuto el sistema francés, las equivalencias con el sistema mexicano y los diplomas. Pensado para familias que comparan escuelas.", archivo: "01-que-es-escuela-francesa", horizontal: "01-que-es-escuela-francesa-16x9" },
+  { titulo: "Le mot du jour", formato: "Serie de cortos · 15 s", idea: "Una palabra en francés por semana, con su pronunciación y una ilustración. Contenido que se comparte y mantiene viva la cuenta.", archivo: "02-le-mot-du-jour" },
+  { titulo: "Dos culturas, un calendario", formato: "Corto · 20 s por fecha", idea: "Chandeleur y Candelaria, Galette y Rosca, Toussaint y Hanal Pixán: animaciones que muestran lo que hace única a la escuela.", archivo: "03-dos-culturas-un-calendario" },
+  { titulo: "Inscripciones abiertas", formato: "Campaña · 3 cortos + 1 largo", idea: "Recorrido animado de los cuatro pasos de admisión, con llamada a agendar visita. Se puede pautar en Meta.", archivo: "04-inscripciones-abiertas" },
 ];
 
 export const EXTRAS_REDES = [

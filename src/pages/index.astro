@@ -14,6 +14,7 @@ import { PLANES, FUNCIONES, REDES, VIDEOS, EXTRAS_REDES, FIRMA, FECHA, VIGENCIA,
 
 const rutas = { es: raiz(), fr: raiz(), en: raiz() };
 const lista = pendientes();
+const base = raiz();
 const ids = Object.keys(PLANES) as IdPlan[];
 
 const FAVOR = [
@@ -159,17 +160,21 @@ const COMPARA: [string, string, string, string][] = [
       <p class="nota">Contratando sitio y el paquete Activo o Inscripciones: 10% de descuento en redes. No incluye presupuesto de publicidad pagada en Meta. Una ronda de cambios por pieza. La escuela comparte la información de eventos con al menos 3 días de anticipación.</p>
       <ul class="bloques extras" role="list"><li><h3>Extras</h3><p>{EXTRAS_REDES.join(" · ")}</p></li></ul>
 
-      <h3 class="titulo-m videos-t">Ideas de video para la escuela <span class="etiqueta-plan">Ejemplos en producción</span></h3>
+      <h3 class="titulo-m videos-t">Videos de ejemplo para la escuela <span class="etiqueta-plan">Muestras hechas para esta propuesta</span></h3>
       <ul class="videos" role="list">
         {VIDEOS.map((v) => (
           <li>
-            <div class="videos__marco" aria-hidden="true"><Icono nombre="video" /></div>
+            <video class="videos__marco" controls preload="none" playsinline width="1080" height="1920" poster={`${base}videos/${v.archivo}.webp`} aria-label={`Video: ${v.titulo}`}>
+              <source src={`${base}videos/${v.archivo}.mp4`} type="video/mp4" />
+            </video>
             <p class="videos__formato">{v.formato}</p>
             <h4>{v.titulo}</h4>
-            <p>{v.idea}</p>
+            <p class="videos__idea">{v.idea}</p>
+            {v.horizontal && <a class="videos__alt" href={`${base}videos/${v.horizontal}.mp4`}>Versión horizontal 16:9 (YouTube, sitio web)</a>}
           </li>
         ))}
       </ul>
+      <p class="nota">Muestras para ilustrar el servicio: la presentadora y las ilustraciones son generadas con IA y no representan a personal ni alumnos de la escuela. No contienen datos sin confirmar (precios, fechas, teléfonos).</p>
     </div>
   </section>
 
@@ -303,11 +308,11 @@ const COMPARA: [string, string, string, string][] = [
   .videos-t { margin: 3rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
   .videos { display: flex; flex-wrap: wrap; gap: 1.25rem; }
   .videos li { flex: 1 1 15rem; display: flex; flex-direction: column; gap: .5rem; }
-  .videos__marco { display: grid; place-items: center; aspect-ratio: 9 / 12; max-height: 15rem; border: 2px dashed var(--color-borde); background: var(--color-fondo-alterno); color: var(--color-texto-suave); }
-  .videos__marco .icono { width: 2.75rem; height: 2.75rem; }
+  .videos__marco { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--marca-tinta); border: 1px solid var(--color-borde); }
+  .videos__alt { font-size: .9rem; font-weight: 600; }
   .videos__formato { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-acento); }
   .videos h4 { font-size: 1.15rem; }
-  .videos p:last-child { color: var(--color-texto-suave); font-size: .95rem; }
+  .videos__idea { color: var(--color-texto-suave); font-size: .95rem; }
 
   .temas { display: flex; flex-wrap: wrap; gap: 1.25rem; }
   .tema { flex: 1 1 19rem; display: flex; flex-direction: column; gap: .8rem; padding: 1.5rem; background: var(--color-superficie); border: var(--borde-ancho) solid var(--color-borde-suave); }

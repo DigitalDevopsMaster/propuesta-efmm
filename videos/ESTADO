@@ -1,6 +1,9 @@
-estado: pendiente
+estado: listo
 encargo: videos/BRIEF.md
 proyecto: /home/isaac/projects/propuesta-efmm
 entrega: videos/salida/
-actualizado: 2026-12-04
+actualizado: 2026-12-04 20:10 (sesión animator-v21-02)
 # Al tomar el encargo cambia a «estado: en-proceso»; al terminar, a «estado: listo».
+# Integrado en la propuesta (public/videos/) el 2026-12-04.
+# Entregado: 01 (9:16 y 16:9), 02, 03, 04, cada uno con su póster .webp. Salen del render del app (proyecto «efmm»,
+# un capítulo por video) para poder corregirlos ahí. Fuentes y scripts: ~/Documents/Animator/comerciales/efmm/

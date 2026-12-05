@@ -38,7 +38,8 @@ npm run check
 | `src/i18n/datos.ts` | Datos de la escuela. `null` = falta; `porConfirmar` = tomado del sitio anterior. |
 | `src/i18n/contenido.ts` | Pilares, ciclos, admisiones, equipo, noticias, calendario, FAQ y portal (ES/FR/EN). |
 | `src/i18n/ui.ts` | Textos de interfaz y SEO. |
-| `src/i18n/propuesta.ts` | Planes, funciones, precios, redes, ideas de video y firma. |
+| `src/i18n/propuesta.ts` | Planes, funciones, precios, redes, videos de ejemplo y firma. |
+| `public/videos/` | Los 4 videos de muestra (MP4 + póster WebP), copiados de `videos/salida/`. |
 
 ## Reglas
 

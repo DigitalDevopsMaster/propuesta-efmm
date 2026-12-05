@@ -35,5 +35,5 @@ horario de atención (7:00 a 14:00), estatus «Établissement partenaire AEFE» 
 |---|---|
 | Teléfono y correo en la firma | `propuesta.ts → FIRMA.contacto` |
 | Precios definitivos (hoy: 8,000/600 · 14,000/850 · 21,000/1,300; redes 3,500 · 5,800 · 8,900, más IVA) | `propuesta.ts` |
-| Videos de ejemplo (4 ideas en la propuesta) | Siguiente etapa |
+| Videos de ejemplo: listos en `public/videos/` (fuentes en `~/Documents/Animator/comerciales/efmm/`) | `propuesta.ts → VIDEOS` |
 | Calendario de entrega por fase | `index.astro` |
